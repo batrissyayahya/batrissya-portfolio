@@ -1,0 +1,662 @@
+.hero {
+  position: relative;
+  min-height: calc(100vh - 82px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 5.5rem 1.5rem 4.5rem;
+  background: linear-gradient(
+  180deg,
+  var(--background) 0%,
+  var(--background-alt) 100%
+);
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7rem);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-status {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(95, 143, 135, 0.2);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(43, 57, 52, 0.05);
+}
+
+.hero-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #64b88b;
+  box-shadow: 0 0 10px rgba(100, 184, 139, 0.45);
+}
+
+.hero-introduction {
+  margin: 0 0 0.85rem;
+  color: var(--primary-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+.hero-name span {
+  color: var(--primary);
+}
+
+.hero-role {
+  margin: 1.2rem 0 0;
+  color: var(--text);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;            
+}
+
+.hero-description {
+  max-width: 590px;
+  margin: 1.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 1.04rem;
+  line-height: 1.9;
+}
+
+.hero-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.7rem;
+}
+
+.hero-skill {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.2rem;
+}
+
+.hero-button {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-button:hover {
+  transform: translateY(-2px);
+}
+
+.hero-button-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 16px 28px rgba(63, 111, 104, 0.16);
+}
+
+.hero-button-primary:hover {
+  background: var(--primary-dark);
+}
+
+.hero-button-secondary {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--primary-dark);
+  box-shadow: 0 10px 22px rgba(43, 57, 52, 0.05);
+}
+
+.hero-button-secondary:hover {
+  background: var(--surface-soft);
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.8rem;
+}
+
+.hero-socials p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.hero-socials a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(43, 57, 52, 0.05);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.hero-socials a:hover {
+  transform: translateY(-2px);
+  background: var(--surface-soft);
+}
+
+/* ================================
+   PROFILE CARD
+================================ */
+
+.hero-visual {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-profile-card {
+  position: relative;
+
+  width: min(100%, 395px);
+  min-height: 520px;
+
+  padding: 1.5rem;
+
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  background: var(--surface-glass);
+
+  box-shadow:
+    0 24px 60px rgba(43, 57, 52, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  overflow: visible;
+}
+
+
+/* ================================
+   CARD TOP
+================================ */
+
+.hero-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1rem;
+}
+
+.hero-card-top-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.hero-card-top-left span {
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #6fb68f;
+
+  box-shadow:
+    0 0 0 5px rgba(111, 182, 143, 0.08);
+}
+
+.hero-card-top-left p {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+
+/* ================================
+   THREE DOT MENU
+================================ */
+
+.hero-card-menu-wrapper {
+  position: relative;
+}
+
+.hero-card-menu {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--text-muted);
+
+  font-size: 1.25rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-card-menu:hover {
+  background: var(--surface-soft);
+
+  color: var(--primary-dark);
+
+  transform: rotate(90deg);
+}
+
+
+/* ================================
+   CONTACT ME DROPDOWN
+================================ */
+
+.hero-contact-menu {
+  position: absolute;
+
+  top: 42px;
+  right: 0;
+
+  z-index: 100;
+
+  min-width: 120px;
+
+  padding: 0.7rem 1rem;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 14px 35px rgba(43, 57, 52, 0.14);
+}
+
+.hero-contact-menu:hover {
+  background: var(--surface-soft);
+
+  color: var(--primary-dark);
+}
+
+
+/* ================================
+   PROFILE IMAGE
+================================ */
+
+.hero-avatar-wrapper {
+  width: 250px;
+  height: 250px;
+
+  margin: 2rem auto 1.6rem;
+
+  position: relative;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  box-shadow:
+    0 0 0 8px rgba(95, 143, 135, 0.04),
+    0 18px 35px rgba(43, 57, 52, 0.10);
+}
+
+
+.hero-avatar-wrapper::before {
+  content: '';
+
+  position: absolute;
+
+  inset: -7px;
+
+  border: 1px solid rgba(95, 143, 135, 0.25);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  /*
+    Slightly move image upward so
+    the head stays nicely inside the circle.
+  */
+  object-position: center 35%;
+}
+
+
+/* ================================
+   NAME
+================================ */
+
+.hero-signature {
+  margin: 0;
+
+  text-align: center;
+
+  color: var(--primary);
+
+  font-family: var(--heading-font);
+
+  font-size: 2rem;
+  font-style: italic;
+
+  line-height: 1.1;
+}
+
+
+/* ================================
+   DIVIDER
+================================ */
+
+.hero-card-divider {
+  height: 1px;
+
+  margin: 1.4rem 0;
+
+  background: var(--border);
+}
+
+
+/* ================================
+   CARD FOOTER
+================================ */
+
+.hero-card-footer {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 1rem;
+}
+
+.hero-card-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.75rem;
+
+  min-width: 0;
+}
+
+.hero-card-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--surface-soft);
+
+  color: var(--primary-dark);
+
+  font-size: 1rem;
+}
+
+.hero-card-item p {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-size: 0.82rem;
+}
+
+.hero-card-item strong {
+  display: block;
+
+  margin-top: 0.18rem;
+
+  color: var(--text);
+
+  font-size: 0.84rem;
+
+  line-height: 1.4;
+}
+
+
+/* ================================
+   TYPING EFFECT
+================================ */
+
+.hero-role {
+  min-height: 1.9rem;
+
+  margin: 1.2rem 0 0;
+
+  color: var(--text);
+
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+
+  font-weight: 600;
+
+  letter-spacing: 0.02em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 3px;
+
+  color: var(--primary);
+  font-weight: 400;
+
+  animation: blinkCursor 0.9s infinite;
+}
+
+@keyframes blinkCursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* ================================
+   BACKGROUND
+================================ */
+
+.hero-background,
+.hero-scroll {
+  display: none;
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+
+  .hero {
+    padding-top: 4rem;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+
+    gap: 4rem;
+  }
+
+  .hero-content {
+    max-width: 650px;
+  }
+
+  .hero-visual {
+    justify-content: center;
+  }
+
+  .hero-profile-card {
+    width: min(100%, 430px);
+  }
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 4rem 1.2rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3.3rem, 16vw, 5rem);
+  }
+
+  .hero-role {
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-button {
+    width: 100%;
+  }
+
+  .hero-profile-card {
+    width: 100%;
+
+    min-height: auto;
+
+    padding: 1.25rem;
+
+    border-radius: 24px;
+  }
+
+  .hero-avatar-wrapper {
+    width: 210px;
+    height: 210px;
+
+    margin-top: 1.7rem;
+  }
+
+  .hero-signature {
+    font-size: 1.7rem;
+  }
+
+  .hero-card-footer {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 0.7rem;
+  }
+
+  .hero-card-item {
+    gap: 0.5rem;
+  }
+
+  .hero-card-icon {
+    width: 34px;
+    height: 34px;
+
+    font-size: 0.8rem;
+  }
+
+  .hero-card-item p {
+    font-size: 0.68rem;
+  }
+
+  .hero-card-item strong {
+    font-size: 0.7rem;
+  }
+}

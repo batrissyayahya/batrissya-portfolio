@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* Light theme */
+
+:root {
+  --background: #f7f4ee;
+  --background-alt: #faf7f2;
+
+  --surface: #fffdf9;
+  --surface-soft: #eaf0ed;
+  --surface-glass: rgba(255, 253, 249, 0.88);
+
+  --primary: #5f8f87;
+  --primary-dark: #3f6f68;
+  --primary-light: #dce8e4;
+  --on-primary: #ffffff;
+
+  --text: #202724;
+  --text-muted: #6f7774;
+
+  --border: #dce4e1;
+  --badge-background: #f2efe9;
+
+  --navbar-background: rgba(247, 244, 238, 0.92);
+
+  --placeholder-start: #e3ece8;
+  --placeholder-end: #f8f4ee;
+
+  --white: #ffffff;
+
+  --heading-font: 'Playfair Display', Georgia, serif;
+  --body-font: 'DM Sans', Arial, sans-serif;
+
+  color-scheme: light;
+  font-family: var(--body-font);
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Dark theme */
+
+:root[data-theme='dark'] {
+  --background: #141916;
+  --background-alt: #181f1b;
+
+  --surface: #1d2420;
+  --surface-soft: #222d28;
+  --surface-glass: rgba(29, 36, 32, 0.9);
+
+  --primary: #8eb8ad;
+  --primary-dark: #bdd8d0;
+  --primary-light: #2d443c;
+  --on-primary: #14201b;
+
+  --text: #f3f1eb;
+  --text-muted: #aab5b0;
+
+  --border: #35413b;
+  --badge-background: #28312d;
+
+  --navbar-background: rgba(20, 25, 22, 0.92);
+
+  --placeholder-start: #293630;
+  --placeholder-end: #19211d;
+
+  --white: #ffffff;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: var(--body-font);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}

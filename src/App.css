@@ -1,0 +1,25 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  overflow: hidden;
+}
+.navbar-header,
+.hero,
+.about-section,
+.skills-section,
+.projects-section,
+.hero-profile-card,
+.about-image-placeholder,
+.about-floating-card,
+.skill-card,
+.project-card {
+  transition:
+    background-color 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
