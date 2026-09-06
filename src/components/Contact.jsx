@@ -23,6 +23,7 @@ function Contact() {
     setErrors((previous) => ({
       ...previous,
       [name]: "",
+      form: "",
     }));
 
     setSubmitted(false);
@@ -46,7 +47,8 @@ function Contact() {
     if (!formData.message.trim()) {
       newErrors.message = "Please enter a message.";
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters.";
+      newErrors.message =
+        "Message must be at least 10 characters.";
     }
 
     return newErrors;
@@ -68,23 +70,24 @@ function Contact() {
     setSubmitted(false);
 
     try {
-      const netlifyFormData = new URLSearchParams();
+      const formDataToSend = new URLSearchParams();
 
-      netlifyFormData.append("form-name", "contact");
-      netlifyFormData.append("name", formData.name);
-      netlifyFormData.append("email", formData.email);
-      netlifyFormData.append("message", formData.message);
+      formDataToSend.append("form-name", "contact");
+      formDataToSend.append("name", formData.name);
+      formDataToSend.append("email", formData.email);
+      formDataToSend.append("message", formData.message);
 
       const response = await fetch("/", {
         method: "POST",
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Type":
+            "application/x-www-form-urlencoded",
         },
-        body: netlifyFormData.toString(),
+        body: formDataToSend.toString(),
       });
 
       if (!response.ok) {
-        throw new Error("Form submission failed.");
+        throw new Error("Failed to submit contact form.");
       }
 
       setSubmitted(true);
@@ -97,10 +100,8 @@ function Contact() {
     } catch (error) {
       console.error("Contact form error:", error);
 
-      setSubmitted(false);
-
       setErrors({
-        form: "Something went wrong. Please try again later.",
+        form: "Unable to send your message. Please try again later.",
       });
     } finally {
       setSending(false);
@@ -111,7 +112,10 @@ function Contact() {
     <section className="contact-section" id="contact">
       <div className="contact-container">
 
-        {/* Heading */}
+        {/* =========================
+            HEADING
+        ========================= */}
+
         <div className="contact-heading">
           <div>
             <p className="contact-label">
@@ -132,9 +136,15 @@ function Contact() {
           </p>
         </div>
 
+
+        {/* =========================
+            CONTENT
+        ========================= */}
+
         <div className="contact-content">
 
-          {/* Contact Information */}
+          {/* CONTACT INFORMATION */}
+
           <div className="contact-info">
 
             <div className="contact-info-item">
@@ -147,6 +157,7 @@ function Contact() {
               </a>
             </div>
 
+
             <div className="contact-info-item">
               <span className="contact-info-label">
                 Location
@@ -156,6 +167,7 @@ function Contact() {
                 Malaysia
               </p>
             </div>
+
 
             <div className="contact-info-item">
               <span className="contact-info-label">
@@ -170,7 +182,11 @@ function Contact() {
 
           </div>
 
-          {/* Contact Form */}
+
+          {/* =========================
+              CONTACT FORM
+          ========================= */}
+
           <form
             name="contact"
             method="POST"
@@ -180,14 +196,16 @@ function Contact() {
             noValidate
           >
 
-            {/* Required by Netlify */}
+            {/* Netlify form name */}
             <input
               type="hidden"
               name="form-name"
               value="contact"
             />
 
-            {/* Name */}
+
+            {/* NAME */}
+
             <div className="form-group">
               <label htmlFor="name">
                 Name
@@ -200,7 +218,9 @@ function Contact() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Your Name"
-                className={errors.name ? "input-error" : ""}
+                className={
+                  errors.name ? "input-error" : ""
+                }
               />
 
               {errors.name && (
@@ -210,7 +230,9 @@ function Contact() {
               )}
             </div>
 
-            {/* Email */}
+
+            {/* EMAIL */}
+
             <div className="form-group">
               <label htmlFor="email">
                 Email
@@ -223,7 +245,9 @@ function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Your Email"
-                className={errors.email ? "input-error" : ""}
+                className={
+                  errors.email ? "input-error" : ""
+                }
               />
 
               {errors.email && (
@@ -233,7 +257,9 @@ function Contact() {
               )}
             </div>
 
-            {/* Message */}
+
+            {/* MESSAGE */}
+
             <div className="form-group">
               <label htmlFor="message">
                 Message
@@ -246,7 +272,9 @@ function Contact() {
                 onChange={handleChange}
                 placeholder="Tell me a little about your message..."
                 rows="6"
-                className={errors.message ? "input-error" : ""}
+                className={
+                  errors.message ? "input-error" : ""
+                }
               />
 
               {errors.message && (
@@ -256,31 +284,41 @@ function Contact() {
               )}
             </div>
 
-            {/* General error */}
+
+            {/* GENERAL ERROR */}
+
             {errors.form && (
               <p className="form-error">
                 {errors.form}
               </p>
             )}
 
-            {/* Success */}
+
+            {/* SUCCESS */}
+
             {submitted && (
               <p className="form-success">
                 Thank you! Your message has been submitted.
               </p>
             )}
 
-            {/* Submit */}
+
+            {/* SUBMIT */}
+
             <button
               type="submit"
               className="contact-submit"
               disabled={sending}
             >
-              {sending ? "Sending..." : "Send Message"}
+              {sending
+                ? "Sending..."
+                : "Send Message"}
+
               <span>↗</span>
             </button>
 
           </form>
+
         </div>
       </div>
     </section>
