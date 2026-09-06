@@ -10,6 +10,7 @@ function Contact() {
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -19,7 +20,6 @@ function Contact() {
       [name]: value,
     }));
 
-    // Remove error when user starts correcting the field
     setErrors((previous) => ({
       ...previous,
       [name]: "",
@@ -46,14 +46,13 @@ function Contact() {
     if (!formData.message.trim()) {
       newErrors.message = "Please enter a message.";
     } else if (formData.message.trim().length < 10) {
-      newErrors.message =
-        "Message must be at least 10 characters.";
+      newErrors.message = "Message must be at least 10 characters.";
     }
 
     return newErrors;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const validationErrors = validateForm();
@@ -65,13 +64,47 @@ function Contact() {
     }
 
     setErrors({});
-    setSubmitted(true);
+    setSending(true);
+    setSubmitted(false);
 
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
+    try {
+      const netlifyFormData = new URLSearchParams();
+
+      netlifyFormData.append("form-name", "contact");
+      netlifyFormData.append("name", formData.name);
+      netlifyFormData.append("email", formData.email);
+      netlifyFormData.append("message", formData.message);
+
+      const response = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: netlifyFormData.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed.");
+      }
+
+      setSubmitted(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      setSubmitted(false);
+
+      setErrors({
+        form: "Something went wrong. Please try again later.",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -109,9 +142,11 @@ function Contact() {
                 Email
               </span>
 
-             <a href="mailto:batrissya.yahya@gmail.com">
-  batrissya.yahya@gmail.com
-</a></div>
+              <a href="mailto:batrissya.yahya@gmail.com">
+                batrissya.yahya@gmail.com
+              </a>
+            </div>
+
             <div className="contact-info-item">
               <span className="contact-info-label">
                 Location
@@ -128,7 +163,8 @@ function Contact() {
               </span>
 
               <p>
-                Software Engineering Student at Universiti Pendidikan Sultan Idris (UPSI)
+                Software Engineering Student at
+                Universiti Pendidikan Sultan Idris (UPSI)
               </p>
             </div>
 
@@ -136,10 +172,20 @@ function Contact() {
 
           {/* Contact Form */}
           <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
             className="contact-form"
             onSubmit={handleSubmit}
             noValidate
           >
+
+            {/* Required by Netlify */}
+            <input
+              type="hidden"
+              name="form-name"
+              value="contact"
+            />
 
             {/* Name */}
             <div className="form-group">
@@ -210,6 +256,13 @@ function Contact() {
               )}
             </div>
 
+            {/* General error */}
+            {errors.form && (
+              <p className="form-error">
+                {errors.form}
+              </p>
+            )}
+
             {/* Success */}
             {submitted && (
               <p className="form-success">
@@ -221,14 +274,14 @@ function Contact() {
             <button
               type="submit"
               className="contact-submit"
+              disabled={sending}
             >
-              Send Message
+              {sending ? "Sending..." : "Send Message"}
               <span>↗</span>
             </button>
 
           </form>
         </div>
-
       </div>
     </section>
   );
