@@ -7,7 +7,7 @@ const profile = {
   introduction:
     "Driven by a passion for continuous learning and problem-solving, focused on delivering high quality, reliable results.",
 
-  availability: "Available for Internship",
+  availability: "Available for Internship Starting March 2027",
 
   location: "Universiti Pendidikan Sultan Idris (UPSI)",
 
