@@ -36,27 +36,38 @@ const experiences = [
     status: 'Ongoing',
   },
 
-  {
-    number: '04',
-    date: '2026 — Present',
-    category: 'Final Year Project',
-    title: 'AuRA',
-    organisation: 'AI-Based Gold Price Prediction System',
-    description:
-      'Developing an AI-based gold price prediction system that combines historical gold price data with financial news sentiment using NLP, VADER and LSTM. The system also includes a dashboard and educational module for beginner investors.',
-    status: 'Ongoing',
+{
+  number: '04',
+  date: 'September 2026',
+  category: 'Competition',
+  title: 'CodeNection 2026',
+  organisation: 'Participant',
+  description:
+    'Participated in CodeNection 2026 to gain practical experience through collaboration, problem-solving and applying technology skills in a competitive environment.',
+status: 'Participated',
   },
+{
+  number: '05',
+  date: '2026 — Present',
+  category: 'Final Year Project',
+  title: 'AuRA: AI-Based Gold Price Prediction System',
+  organisation: 'AI-Based Gold Price Prediction System',
+  description:
+    'Developing an AI-based gold price prediction system that combines historical gold price data with financial news sentiment using NLP, VADER and LSTM. The system also includes a dashboard and educational module for beginner investors.',
+  status: 'In Progress',
+},
+{
+  number: '06',
+  date: 'December 2026 — Present',
+  category: 'Certification',
+  title: 'Google Data Analytics Professional Certificate',
+  organisation: 'Google · Coursera',
+  description:
+    'Currently pursuing the Google Data Analytics Professional Certificate to develop foundational skills in data cleaning, data analysis, SQL, spreadsheets, data visualization and analytical problem-solving.',
+  status: 'In Progress',
+},
 
-  {
-    number: '05',
-    date: 'September 2026 — Present',
-    category: 'Competition',
-    title: 'CodeNection 2026',
-    organisation: 'Participant',
-    description:
-      'Currently participating in CodeNection 2026 to gain practical experience through collaboration, problem solving and applying technology skills in a competitive environment.',
-    status: 'Ongoing',
-  },
+
 ]
 
 function Experience() {
@@ -127,11 +138,12 @@ function Experience() {
                   </p>
                 )}
 
-                <span className="experience-status">
-                  <span className="experience-status-dot"></span>
-                  {experience.status}
-                </span>
-
+{experience.status && (
+  <div className="experience-status">
+    <span className="experience-status-dot"></span>
+    {experience.status}
+  </div>
+)}
               </article>
 
               {/* Timeline number */}

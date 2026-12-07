@@ -7,15 +7,8 @@ import profileImage from "../assets/profile/profile.png";
 import "./Hero.css";
 
 function Hero() {
-  /* =========================
-     MENU
-  ========================= */
 
   const [menuOpen, setMenuOpen] = useState(false);
-
-  /* =========================
-     TYPING EFFECT
-  ========================= */
 
   const roles = [
     "Data Analytics Enthusiast",
@@ -58,10 +51,6 @@ function Hero() {
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, roleIndex]);
 
-  /* =========================
-     CONTACT MENU
-  ========================= */
-
   const handleContact = () => {
     setMenuOpen(false);
 
@@ -75,9 +64,7 @@ function Hero() {
 
       <div className="hero-container">
 
-        {/* =================================
-            LEFT SIDE
-        ================================= */}
+        {}
 
         <motion.div
           className="hero-content"

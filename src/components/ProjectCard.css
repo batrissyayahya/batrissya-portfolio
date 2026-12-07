@@ -114,12 +114,10 @@
   flex-shrink: 0;
 }
 
-/* Completed = Green */
 .status-completed {
   background: var(--primary-dark);
 }
 
-/* Ongoing = Red */
 .status-ongoing {
   background: #c94a4a;
 }
